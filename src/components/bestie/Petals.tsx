@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/use-reveal";
 
 /** Four soft, matte petal silhouettes rendered as inline SVG (never emoji). */
@@ -61,6 +61,10 @@ function SparkStar({ size }: { size: number }) {
 /** Ambient falling petals + drifting sparkles. Transform/opacity only. */
 export function Petals() {
   const reduced = usePrefersReducedMotion();
+  // Randomised positions differ between server and client, so only render
+  // the ambience after mount to avoid hydration mismatches.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const petals = useMemo(() => {
     const count = reduced ? 8 : 30;
@@ -91,6 +95,8 @@ export function Petals() {
       })),
     [reduced],
   );
+
+  if (!mounted) return null;
 
   return (
     <div className="petal-field" aria-hidden="true">
