@@ -4,12 +4,15 @@ import { usePrefersReducedMotion } from "@/hooks/use-reveal";
 /** Four soft, matte petal silhouettes rendered as inline SVG (never emoji). */
 function PetalSvg({ variant, size }: { variant: number; size: number }) {
   const gradId = `petalGrad${variant}`;
-  const grads = [
-    ["#FFFFFF", "#D9EEFF"],
-    ["#FFFFFF", "#BBDCF5"],
-    ["#FFFFFF", "#FFE9F0"],
-    ["#F8FCFF", "#D9EEFF"],
-  ][variant];
+  const grads: [string, string] = (
+    [
+      ["#FFFFFF", "#D9EEFF"],
+      ["#FFFFFF", "#BBDCF5"],
+      ["#FFFFFF", "#FFE9F0"],
+      ["#F8FCFF", "#D9EEFF"],
+    ] as [string, string][]
+  )[variant] ?? ["#FFFFFF", "#D9EEFF"];
+
 
   const shapes = [
     // single rounded petal
